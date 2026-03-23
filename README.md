@@ -15,15 +15,15 @@
 
 ```mermaid
 graph TD
-    A[Старт] --> B[Узел Агента (LLM)]
-    B --> C{Нужен инструмент?}
-    C -- Да --> D[Узел Инструментов (MOEX API)]
-    D --> B
-    C -- Нет --> E[Конец / Ответ пользователю]
-    
+    Start([Старт]) --> Agent[Узел Агента LLM]
+    Agent --> Decision{Нужен инструмент?}
+    Decision -- Да --> Tools[Узел Инструментов MOEX API]
+    Tools --> Agent
+    Decision -- Нет --> End([Конец / Ответ])
+
     subgraph "Протокол Самокоррекции"
-    B
-    D
+    Agent
+    Tools
     end
 ```
 
